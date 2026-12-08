@@ -21,5 +21,4 @@ body {
 #scene {
   height: 100vh;
   height: 100dvh;
-  touch-action: none;
 }
