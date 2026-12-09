@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createStarfield } from './scene/starfield.js';
 import { createClouds, updateClouds } from './scene/clouds.js';
+import { createMoon } from './scene/moon.js';
 
 const container = document.querySelector('#scene');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,48 +29,11 @@ const starfield = createStarfield({
 });
 scene.add(starfield);
 
-const moon = new THREE.Mesh(
-  new THREE.SphereGeometry(6, 32, 32),
-  new THREE.MeshBasicMaterial({
-    color: 0xcbd5e6,
-    transparent: false,
-    opacity: 1,
-    fog: false
-  })
-);
-moon.position.set(-24, 74, -140);
+const moon = createMoon(camera);
 scene.add(moon);
-
-const halo = new THREE.Sprite(
-  new THREE.SpriteMaterial({
-    map: createGlowTexture(),
-    color: 0xb9d2ff,
-    transparent: true,
-    opacity: 0.18,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    fog: false
-  })
-);
-halo.position.copy(moon.position);
-halo.scale.setScalar(36);
-scene.add(halo);
 
 const clouds = createClouds(cloudRandom);
 scene.add(clouds);
-
-function createGlowTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 256;
-  const context = canvas.getContext('2d');
-  const glow = context.createRadialGradient(128, 128, 8, 128, 128, 128);
-  glow.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
-  glow.addColorStop(0.2, 'rgba(210, 225, 255, 0.35)');
-  glow.addColorStop(1, 'rgba(160, 190, 235, 0)');
-  context.fillStyle = glow;
-  context.fillRect(0, 0, 256, 256);
-  return new THREE.CanvasTexture(canvas);
-}
 
 function createDailyRandom() {
   const today = new Date();
