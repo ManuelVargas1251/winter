@@ -10,5 +10,5 @@ export function getCloudWrapBounds({
 
 export function wrapCloudPosition(position, cloud) {
   const { left, right } = getCloudWrapBounds(cloud);
-  return position > right ? left : position;
+  return position > right ? position - (right - left) : position;
 }
