@@ -32,20 +32,14 @@ export function createMoon(camera) {
       map: createGlowTexture(),
       color: 0xb9d2ff,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.09,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       fog: false
     })
   );
-  halo.scale.setScalar(36);
+  halo.scale.setScalar(30);
   moon.add(halo);
-
-  const outerHalo = halo.clone();
-  outerHalo.material = halo.material.clone();
-  outerHalo.material.opacity = 0.06;
-  outerHalo.scale.setScalar(52);
-  moon.add(outerHalo);
 
   moon.position.set(-24, 74, -140);
   // Face the textured near side toward the viewer, like the real Moon.
