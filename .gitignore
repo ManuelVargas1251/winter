@@ -1,0 +1,4 @@
+# Ignore documentation and coverage directories
+docs/
+coverage/
+coverage-report/

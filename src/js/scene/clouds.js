@@ -384,7 +384,7 @@ function valueNoise(x, y, seed) {
   const x0 = Math.floor(x);
   const y0 = Math.floor(y);
   const xWeight = smoothstep(0, 1, x - x0);
-  const yWeight = smoothstep(0, 1, y - x0);
+  const yWeight = smoothstep(0, 1, y - y0);
   const top = mix(hashNoise(x0, y0, seed), hashNoise(x0 + 1, y0, seed), xWeight);
   const bottom = mix(hashNoise(x0, y0 + 1, seed), hashNoise(x0 + 1, y0 + 1, seed), xWeight);
   return mix(top, bottom, yWeight);
