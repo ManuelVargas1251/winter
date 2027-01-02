@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { getCloudWrapBounds, wrapCloudPosition } from '../cloud-wrap.mjs';
 
 const cloudBands = [
   [76, 96],
@@ -81,6 +80,21 @@ export function updateClouds(clouds, delta) {
     cloud.position.x += cloud.userData.speed * delta;
     cloud.position.x = wrapCloudPosition(cloud.position.x, cloud.userData.wrap);
   });
+}
+
+function getCloudWrapBounds({
+  depth,
+  width,
+  safetyMargin = 120,
+  depthFactor = 0.12
+}) {
+  const right = safetyMargin + Math.abs(depth) * depthFactor + width;
+  return { left: -right, right };
+}
+
+function wrapCloudPosition(position, cloud) {
+  const { left, right } = getCloudWrapBounds(cloud);
+  return position > right ? position - (right - left) : position;
 }
 
 export function disposeClouds(clouds) {
