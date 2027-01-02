@@ -32,8 +32,25 @@ scene.add(starfield);
 const moon = createMoon(camera);
 scene.add(moon);
 
-const clouds = createClouds(cloudRandom);
+const clouds = createClouds(cloudRandom, undefined, moon);
 scene.add(clouds);
+
+// Debug aid: ?time=<seconds> fast-forwards the clouds and shows the scene time.
+const debugParams = new URLSearchParams(window.location.search);
+const timeCounter = debugParams.has('time') ? createTimeCounter() : null;
+let sceneTime = Math.max(0, Number(debugParams.get('time')) || 0);
+
+for (let elapsed = 0; elapsed < sceneTime; elapsed += 1) {
+  updateClouds(clouds, Math.min(1, sceneTime - elapsed));
+}
+
+function createTimeCounter() {
+  const counter = document.createElement('output');
+  counter.style.cssText =
+    'position:fixed;top:8px;left:8px;z-index:1;font:12px monospace;color:#9fb0c8;pointer-events:none';
+  document.body.appendChild(counter);
+  return counter;
+}
 
 function createDailyRandom() {
   const today = new Date();
@@ -90,8 +107,10 @@ function animate(currentTime) {
   if (!reduceMotion.matches) {
     starfield.rotation.y += 0.006 * delta;
     updateClouds(clouds, delta);
+    sceneTime += delta;
   }
 
+  if (timeCounter) timeCounter.textContent = `t=${Math.round(sceneTime)}s`;
   renderer.render(scene, camera);
 }
 
